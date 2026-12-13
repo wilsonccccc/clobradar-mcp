@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.clobradar/clobradar",
+  "title": "CLOB Radar — Polymarket 0 bps Builder, LP & Weather 2.0 MCP",
+  "description": "30-tool Polymarket CLOB LP rewards, Weather 2.0 METAR, GPU spot oracle & 0/0 bps Builder MCP",
+  "version": "2.0.0",
+  "websiteUrl": "https://clobradar.com/docs/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.clobradar.com/mcp"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "name": "clobradar-mcp",
+  "version": "2.0.0",
+  "description": "Polymarket CLOB telemetry & local non-custodial 0%-fee CLOB V2 execution MCP server (30 read tools + 5 local signing tools).",
+  "mcpName": "com.clobradar/clobradar",
+  "type": "module",
+  "bin": {
+    "clobradar-mcp": "./dist/index.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/server.d.ts",
+      "import": "./dist/server.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "server.json"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "polymarket",
+    "clob",
+    "liquidity-rewards",
+    "x402",
+    "usdc",
+    "telemetry"
+  ],
+  "license": "MIT",
+  "author": "CLOB Radar Team <team@clobradar.com>",
+  "homepage": "https://clobradar.com/developers/",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@noble/curves": "^1.8.1",
+    "@noble/hashes": "^1.7.1",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "typescript": "~5.8.3",
+    "vitest": "~4.1.12"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/basedrick/clobradar-mcp.git"
+  }
+}

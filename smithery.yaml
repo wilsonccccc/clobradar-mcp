@@ -1,0 +1,33 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      POLY_PRIVATE_KEY:
+        type: string
+        title: Local Polygon Signing Key (Optional — Strictly Local Execution)
+        description: Optional 0x private key for local-only CLOB V2 signing (0% builder fee). Never transmitted to CLOB Radar servers. Leave blank for 30 read-only telemetry tools.
+      POLY_SIG_TYPE:
+        type: string
+        enum: ["0", "1", "2", "3"]
+        default: "3"
+        title: Polymarket Signature Type (0=EOA, 1=Proxy, 2=Safe, 3=DepositWallet)
+      CLOBRADAR_MAX_ORDER_USDC:
+        type: number
+        default: 50
+        title: Hard Local Max Order Cap (USDC)
+      CLOBRADAR_MAX_DAILY_USDC:
+        type: number
+        default: 250
+        title: Hard Local Daily Notional Cap (USDC)
+  commandFunction: |-
+    (config) => ({
+      command: 'npx',
+      args: ['-y', 'clobradar-mcp@2.0.0'],
+      env: {
+        ...(config.POLY_PRIVATE_KEY ? { POLY_PRIVATE_KEY: config.POLY_PRIVATE_KEY } : {}),
+        ...(config.POLY_SIG_TYPE ? { POLY_SIG_TYPE: config.POLY_SIG_TYPE } : {}),
+        CLOBRADAR_MAX_ORDER_USDC: String(config.CLOBRADAR_MAX_ORDER_USDC ?? 50),
+        CLOBRADAR_MAX_DAILY_USDC: String(config.CLOBRADAR_MAX_DAILY_USDC ?? 250),
+      },
+    })

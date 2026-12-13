@@ -1,0 +1,74 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.clobradar/clobradar",
+  "title": "CLOB Radar — Polymarket 0 bps Builder, LP & Weather 2.0 MCP",
+  "description": "Polymarket CLOB telemetry & local non-custodial 0%-fee CLOB V2 execution MCP server (30 read tools + 5 local signing tools).",
+  "version": "2.0.0",
+  "websiteUrl": "https://clobradar.com/docs/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.clobradar.com/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "clobradar-mcp",
+      "version": "2.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "CLOBRADAR_API_KEY",
+          "description": "Optional Bearer token (cyr_live_*) for paid telemetry endpoints.",
+          "isRequired": false,
+          "isSecret": true,
+          "placeholder": "cyr_live_..."
+        },
+        {
+          "name": "CLOBRADAR_BASE_URL",
+          "description": "Optional CLOB Radar API base URL override.",
+          "default": "https://api.clobradar.com",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "POLY_PRIVATE_KEY",
+          "description": "Optional local EVM private key (0x...) for non-custodial local Polymarket CLOB V2 order signing (never sent to api.clobradar.com).",
+          "isRequired": false,
+          "isSecret": true,
+          "placeholder": "0x..."
+        },
+        {
+          "name": "POLY_FUNDER_ADDRESS",
+          "description": "Optional Polymarket proxy / Safe / Deposit Wallet address (0x...) when using sigType 1, 2, or 3.",
+          "isRequired": false,
+          "isSecret": false,
+          "placeholder": "0x..."
+        },
+        {
+          "name": "POLY_SIG_TYPE",
+          "description": "Optional Polymarket signature type override: 0 (EOA), 1 (POLY_PROXY), 2 (GNOSIS_SAFE), or 3 (DEPOSIT_WALLET / POLY_1271).",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "CLOBRADAR_MAX_ORDER_USDC",
+          "description": "Local spend guard cap per order in USDC.",
+          "default": "50",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "CLOBRADAR_MAX_DAILY_USDC",
+          "description": "Local daily notional spend guard cap in USDC.",
+          "default": "250",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}
