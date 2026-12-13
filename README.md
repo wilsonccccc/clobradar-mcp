@@ -1,5 +1,7 @@
 # clobradar-mcp (`v2.0.0`)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-basedrick-clobradar-mcp-a2833a40/badge.svg)](https://www.tensorblock.co/mcp/servers/github-basedrick-clobradar-mcp-a2833a40)
+
 Official Model Context Protocol (MCP) server for **CLOB Radar** (`https://clobradar.com/`), providing AI agents, Polymarket liquidity-reward LPs, weather/GPU quant desks, and CLOB bots with **30 live market-telemetry tools** (`https://api.clobradar.com/mcp`) plus **5 local non-custodial `0 / 0 bps` Polymarket CLOB V2 execution tools**.
 
 - **Zero-dependency GitHub Quickstart:** `npx -y github:basedrick/clobradar-mcp`
