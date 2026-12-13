@@ -24,7 +24,7 @@ Inspect and test **CLOB Radar** directly on the [Glama MCP connector listing](ht
 
 ### 1. Zero-Install Remote Streamable HTTP MCP (Recommended)
 
-Connect directly to `com.clobradar/clobradar` (`30` read-only telemetry tools; supports free `?trial=1` calls + zero-KYC x402 v2 / MPP USDC):
+Connect directly to `com.clobradar/clobradar` (`30` read-only telemetry tools; supports free `?trial=1` calls + permissionless x402 v2 / MPP USDC):
 
 ```json
 {
@@ -85,7 +85,7 @@ Or configure inside Claude Desktop / Cursor / Windsurf / Cline `mcp.json`:
 ## Free Trial, Passes & x402 / MPP Pricing
 
 - **Free Tools & Trial:** `get_telemetry_summary`, `get_daily_digest`, `get_alpha_desk_preview`, `get_builder_attribution_spec`, and `claim_free_trial_key` (`$0` — `3` free live Pro calls/day/IP, also via `?trial=1`)
-- **Prepaid Zero-KYC Passes:** `$0.10` (1h Session) · `$0.49` (24h Agent Lite) · `$2.99` (24h Full) · `$15.00` (7d Pro Sprint) · `$49.00` (Full Dataset) at https://clobradar.com/#pricing
+- **Prepaid Direct USDC Passes:** `$0.10` (1h Session) · `$0.49` (24h Agent Lite) · `$2.99` (24h Full) · `$15.00` (7d Pro Sprint) · `$49.00` (Full Dataset) at https://clobradar.com/#pricing
 - **Pay-Per-Call (`x402 v2` & Tempo `MPP`):** `$0.001`–`$0.25` USDC on Base (`eip155:8453`), Polygon (`eip155:137`), Solana (`solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp`), and Tempo (`tempo:4217`)
 
 ---
